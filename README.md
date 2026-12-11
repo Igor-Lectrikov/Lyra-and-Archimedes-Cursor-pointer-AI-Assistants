@@ -37,6 +37,12 @@ from app.lyra_core.platform import cursor_capability
 print(cursor_capability())
 ```
 
+## Character concept
+
+![Lyra and Archimedes concept art](assets/lyra-archimedes-concept.png)
+
+This concept establishes the visual direction: Lyra is the expressive magical tree sprite, while Archimedes is the precise cyborg owl systems companion.
+
 ## Headless core
 
 The first stable foundation is a dependency-light Python core that runs without a display server, artwork, external API keys, or audio services. It models cursor activity, idle state, moods, and speech intents as testable events. See [docs/architecture.md](docs/architecture.md) for the adapter boundary.
