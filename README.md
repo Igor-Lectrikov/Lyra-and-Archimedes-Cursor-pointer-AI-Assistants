@@ -48,6 +48,14 @@ python3 -m unittest discover -s tests -v
 PYTHONPATH=. python3 app/main.py --seconds 16
 ```
 
+On a local X11 desktop, the opt-in live mode polls the cursor without moving it:
+
+```bash
+PYTHONPATH=. python3 app/main.py --live --adapter auto --duration 30
+```
+
+On standard Wayland, live mode stops with a capability message because global cursor position is not exposed to arbitrary clients.
+
 ## Getting involved
 
 The most useful early contributions are:

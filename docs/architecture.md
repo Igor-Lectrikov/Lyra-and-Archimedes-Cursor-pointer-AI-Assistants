@@ -27,6 +27,10 @@ It emits `CoreEvent` values such as `cursor_moved`, `assistant_idle`, `mood_chan
 
 The core uses only the Python standard library. It is deterministic when initialized with a seed, and it can be tested without a display server. It does not make hidden system changes or collect biometric data.
 
+## Runtime glue
+
+`LinuxAssistantRuntime` is the small loop between a cursor source and the headless core. It polls at a configurable interval, advances virtual assistant time, forwards only changed cursor positions, and leaves event presentation to subscribers. The CLI keeps this live mode opt-in; the default command remains display-independent.
+
 ## Cursor adapter status
 
 The read-only cursor adapter currently supports X11 by querying `libX11` with `XQueryPointer`. It never moves the pointer, synthesizes input, changes windows, or writes desktop state.
