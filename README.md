@@ -25,6 +25,17 @@ The project is being shaped into a privacy-respecting, Linux-first assistant exp
 - A cleaner Linux/Ubuntu packaging and installation path.
 - Accessibility review and privacy documentation.
 
+## Headless core
+
+The first stable foundation is a dependency-light Python core that runs without a display server, artwork, external API keys, or audio services. It models cursor activity, idle state, moods, and speech intents as testable events. See [docs/architecture.md](docs/architecture.md) for the adapter boundary.
+
+Run the tests and a small virtual-time demo from the repository root:
+
+```bash
+python3 -m unittest discover -s tests -v
+PYTHONPATH=. python3 app/main.py --seconds 16
+```
+
 ## Getting involved
 
 The most useful early contributions are:
