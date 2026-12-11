@@ -1,4 +1,60 @@
-# Lyra-and-Archimedes-Cursor-pointer-AI-Assistants
-Animated by our secret recipe of slapstick humour. With vision and speech, interactive. spontanious chat, idle movement , ultra human-like mood swings and banter, a magic tree sprite and cyborg owl!
-And they come with green screen for OBS live streeming. Cartoons that callers can even talk to on a LIVE SHOW!!!
-[![Buy Me a Coffee](https://img.shields.io/badge/-Buy_Me_a_Coffee-ffdd00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/monstercasw)
+# Lyra and Archimedes
+
+## Animated cursor assistants for Linux and Ubuntu
+
+Lyra and Archimedes are an experimental pair of animated desktop companions: a magical tree sprite and a cyborg owl designed to live near the mouse cursor, react to computer activity, and support expressive voice and visual interaction.
+
+The project is being shaped into a privacy-respecting, Linux-first assistant experience with an emphasis on playfulness, accessibility, animation, and user control.
+
+> **Status:** Early prototype. Interfaces and implementation details are changing quickly. Contributions, testing, design feedback, and technical review are welcome.
+
+## Goals
+
+- Create lightweight animated assistants that can follow or respond to cursor activity.
+- Support Ubuntu and other Linux desktops before expanding elsewhere.
+- Keep user control, transparency, and local-first operation central to the design.
+- Make the project approachable for contributors in Python, Godot, GTK, accessibility, animation, audio, and packaging.
+- Build a welcoming open-source community around expressive desktop software.
+
+## Current areas of work
+
+- Animated character behavior and idle movement.
+- Cursor and desktop overlay experiments.
+- Voice and speech integrations.
+- Godot character scripts for Lyra and Archimedes.
+- A cleaner Linux/Ubuntu packaging and installation path.
+- Accessibility review and privacy documentation.
+
+## Getting involved
+
+The most useful early contributions are:
+
+- Ubuntu testing across different desktop environments.
+- Godot, Python, GTK, Wayland, and X11 engineering.
+- Character animation, sound design, and visual assets.
+- Accessibility and human-computer-interaction feedback.
+- Documentation, packaging, and reproducible installation instructions.
+
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. For security-sensitive reports, use [SECURITY.md](SECURITY.md) instead of a public issue.
+
+## Project principles
+
+- No hidden system changes.
+- No forced operating-system migration.
+- No collection of biometric data by default.
+- No secrets, personal data, or proprietary archives in the repository.
+- Features should be understandable, opt-in where appropriate, and removable by the user.
+
+## Funding and support
+
+A formal funding platform is not set up yet. Please do not send money to unofficial accounts or email addresses while that setup is pending. When an official funding page is available, it will be published in this README and in `.github/FUNDING.yml`.
+
+## Contact
+
+For project collaboration and general questions: **doestmichael@gmail.com**
+
+Please do not send passwords, banking details, API keys, or other sensitive information by email.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
