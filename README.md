@@ -25,6 +25,18 @@ The project is being shaped into a privacy-respecting, Linux-first assistant exp
 - A cleaner Linux/Ubuntu packaging and installation path.
 - Accessibility review and privacy documentation.
 
+## Linux cursor adapter
+
+The optional cursor adapter is read-only. On X11 it queries the pointer location through `libX11` and never moves the pointer, synthesizes input, changes windows, or writes desktop state. On standard Wayland sessions it reports that global pointer position is unavailable to arbitrary clients, which is an intentional protocol boundary.
+
+Inspect capability without opening a display connection:
+
+```python
+from app.lyra_core.platform import cursor_capability
+
+print(cursor_capability())
+```
+
 ## Headless core
 
 The first stable foundation is a dependency-light Python core that runs without a display server, artwork, external API keys, or audio services. It models cursor activity, idle state, moods, and speech intents as testable events. See [docs/architecture.md](docs/architecture.md) for the adapter boundary.

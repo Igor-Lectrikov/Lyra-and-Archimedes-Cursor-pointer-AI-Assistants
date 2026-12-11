@@ -27,6 +27,12 @@ It emits `CoreEvent` values such as `cursor_moved`, `assistant_idle`, `mood_chan
 
 The core uses only the Python standard library. It is deterministic when initialized with a seed, and it can be tested without a display server. It does not make hidden system changes or collect biometric data.
 
+## Cursor adapter status
+
+The read-only cursor adapter currently supports X11 by querying `libX11` with `XQueryPointer`. It never moves the pointer, synthesizes input, changes windows, or writes desktop state.
+
+On standard Wayland sessions, the adapter reports an explicit capability error because global pointer position is intentionally not available to arbitrary clients. A future compositor-specific or portal-based integration must be added as a separate, reviewed adapter; the core must not bypass that boundary.
+
 The next adapters should be added in this order:
 
 1. A small Linux application loop and configuration file.
