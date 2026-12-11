@@ -47,7 +47,7 @@ Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Fo
 
 ## Funding and support
 
-A formal funding platform is not set up yet. Please do not send money to unofficial accounts or email addresses while that setup is pending. When an official funding page is available, it will be published in this README and in `.github/FUNDING.yml`.
+A formal funding platform is not set up yet. For now, voluntary project support may be sent by Interac e-Transfer to **doestmichael@gmail.com**. Please include no sensitive information in the transfer memo. Contributions are support for an independent open-source project; they are not an investment, purchase, ownership share, or promise of services. When an official funding page is available, it will be published in this README and in `.github/FUNDING.yml`.
 
 ## Contact
 
