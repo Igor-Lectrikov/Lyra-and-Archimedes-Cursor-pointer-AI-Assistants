@@ -5,7 +5,7 @@
 The assistant behavior lives in a headless Python core. It does not open windows, read the desktop, call a language model, synthesize audio, or require artwork. Those capabilities belong to adapters.
 
 ```text
-Linux cursor/platform adapter
+Linux cursor/window platform adapters
             |
             v
     HeadlessAssistantCore
@@ -37,12 +37,17 @@ The read-only cursor adapter currently supports X11 by querying `libX11` with `X
 
 On standard Wayland sessions, the adapter reports an explicit capability error because global pointer position is intentionally not available to arbitrary clients. A future compositor-specific or portal-based integration must be added as a separate, reviewed adapter; the core must not bypass that boundary.
 
+## Active-window adapter status
+
+The read-only X11 active-window adapter queries `_NET_ACTIVE_WINDOW`, `_NET_WM_NAME`, `WM_NAME`, `_NET_WM_PID`, and `WM_CLASS` through argument-list calls to `xprop`. Calls use a short timeout, never invoke a shell, and convert missing, malformed, failed, or timed-out reads into `WindowInfoUnavailable`. Tests inject a command runner, so CI does not need a display server.
+
+On standard Wayland sessions, active-window metadata is reported as unavailable because arbitrary clients generally cannot inspect the global focused window. Compositor- or portal-specific support must be a separate, reviewed adapter and must not bypass that boundary.
+
 The next adapters should be added in this order:
 
 1. A small Linux application loop and configuration file.
-2. A read-only cursor-position adapter with explicit X11/Wayland capability reporting.
-3. A minimal overlay renderer.
-4. Optional speech output.
-5. Artwork and richer animation states.
+2. A minimal overlay renderer.
+3. Optional speech output.
+4. Artwork and richer animation states.
 
 Godot, TTS, network services, and AI integrations should remain optional boundaries rather than requirements of the core.

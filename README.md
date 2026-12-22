@@ -12,7 +12,7 @@ A local-first Linux desktop context and assistant layer by the **Forgotten Tribe
 
 ## What it does: v0.1 scope
 
-- **Read-only context adapters:** Inspect cursor coordinates and report desktop-session capability. Active-window metadata is a planned adapter and is not yet enabled by default.
+- **Read-only context adapters:** Inspect cursor coordinates and active-window metadata when the desktop exposes them. X11 active-window reads use `xprop`; standard Wayland reports the capability as unavailable rather than bypassing compositor boundaries.
 - **Headless assistant core:** Lyra and Archimedes emit deterministic events for cursor movement, idle state, moods, and speech intents.
 - **Agent hooks:** Expose bounded context to local or headless assistants without granting unrestricted shell or GUI control.
 - **Dry-run workflows:** File cleanup, mail triage, and desktop actions are future opt-in adapters. They must begin in preview and confirmation mode.
@@ -37,7 +37,7 @@ cd <your-repo-name>
 ./scripts/inspect-context.sh --dry-run
 ```
 
-The script reports the detected Linux session and, when supported, the current cursor coordinates. It never moves the cursor, changes windows, writes system state, or deletes files. The extra `--dry-run` argument is accepted for clarity and is ignored by this read-only inspection command.
+The script reports the detected Linux session and, when supported, the current cursor coordinates. The active-window adapter is a separately exported read-only API covered by display-independent mock tests; it is not a control channel. No adapter moves the cursor, changes windows, writes system state, or deletes files. The extra `--dry-run` argument is accepted for clarity and is ignored by this read-only inspection command.
 
 Run the tests and offline demo from the repository root:
 
@@ -56,7 +56,7 @@ PYTHONPATH=. python3 app/main.py --live --adapter auto --duration 30
 
 - `app/lyra_core/` — headless behavior, events, runtime, and Linux adapters.
 - `scripts/inspect-context.sh` — read-only context inspection entry point.
-- `tests/` — standard-library tests for the core, cursor adapter, and runtime.
+- `tests/` — standard-library tests for the core, cursor and active-window adapters, and runtime.
 - `GOVERNANCE.md` — project covenant, community rights, and Forge Council principles.
 - `CONTRIBUTING.md` — how to propose adapters, tests, and safety fixes.
 - `SECURITY.md` — private security and privacy reporting guidance.
