@@ -10,6 +10,12 @@ Please search existing issues before opening a new one. For large changes, open 
 
 Useful contributions include Ubuntu and desktop-environment testing, Godot or Python improvements, Wayland/X11 research, accessibility review, animation and sound assets, packaging, documentation, and reproducible setup instructions.
 
+## Collaborating with an existing team
+
+The project is open to joining an existing team or handing off clearly bounded pieces to Linux desktop and accessibility tooling groups, audio or tuning collectives, and indie studios. Before a handoff, please document the component's scope, read-only and permission boundaries, maintainer, license, and attribution requirements.
+
+Code contributions are covered by the repository's MIT License unless a file states otherwise. Audio stems, tuning systems, character concepts, logos, and other creative material may have separate terms and must not be treated as MIT-licensed by assumption. Include provenance and required attribution with any such contribution.
+
 ## Pull requests
 
 Keep pull requests focused and explain what changed, how it was tested, and what limitations remain. If a change affects privacy, permissions, system integration, or data collection, document the behavior clearly and make it opt-in where practical.

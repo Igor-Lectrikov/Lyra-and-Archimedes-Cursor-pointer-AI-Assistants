@@ -67,6 +67,14 @@ PYTHONPATH=. python3 app/main.py --live --adapter auto --duration 30
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Read [GOVERNANCE.md](GOVERNANCE.md) for the project's founding covenant and community rules. For security-sensitive reports, use [SECURITY.md](SECURITY.md) instead of a public issue.
 
+## Looking for collaborators / team
+
+Lyra & Archimedes is open to thoughtful collaborators, and to joining or handing off well-defined pieces to an existing team working on Linux desktop or accessibility tooling, audio and tuning collectives, or independent games and animation. Possible areas include Ubuntu/X11/Wayland testing, accessibility review, cursor and window adapters, animation, sound, packaging, and documentation.
+
+The current v0.1 contract remains local-first and read-only: X11 inspection is supported where available, standard Wayland limitations are reported honestly, and no assistant personality overrides user permissions. Any collaboration should preserve those boundaries and document changes clearly.
+
+The core software is MIT-licensed. Audio stems, tuning systems, character concepts, logos, and other creative assets are not automatically covered by that software license; teams may fork or reuse them only under their stated terms, with attribution where required. Any handoff should record licensing, attribution, and maintainer responsibilities in writing.
+
 ## Funding & support
 
 This project is not a registered charity or qualified donee and cannot issue tax-deductible donation receipts. Any tips, sponsorships, or voluntary contributions go toward development and infrastructure as non-charitable support—not as tax-deductible charitable gifts—and do not imply ownership, equity, or guaranteed deliverables.
