@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="100%" height="100%">
+  <defs>
+    
+    <radialGradient id="bg-grad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0e1a30" />
+      <stop offset="100%" stop-color="#060a14" />
+    </radialGradient>
+
+    
+    <linearGradient id="gold-primary" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE680" />
+      <stop offset="30%" stop-color="#D4AF37" />
+      <stop offset="70%" stop-color="#996515" />
+      <stop offset="100%" stop-color="#6E470B" />
+    </linearGradient>
+
+    <linearGradient id="gold-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2" />
+      <stop offset="50%" stop-color="#E8C15A" />
+      <stop offset="100%" stop-color="#B38220" />
+    </linearGradient>
+
+    <linearGradient id="gold-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B8860B" />
+      <stop offset="100%" stop-color="#4A2E05" />
+    </linearGradient>
+
+    
+    <linearGradient id="cyan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.1" />
+      <stop offset="20%" stop-color="#00B0FF" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#00E5FF" stop-opacity="1.0" />
+      <stop offset="80%" stop-color="#00B0FF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.1" />
+    </linearGradient>
+
+    
+    <radialGradient id="heart-grad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FF8866" />
+      <stop offset="25%" stop-color="#FF2222" />
+      <stop offset="75%" stop-color="#B30000" />
+      <stop offset="100%" stop-color="#660000" />
+    </radialGradient>
+
+    <radialGradient id="heart-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE680" stop-opacity="1" />
+      <stop offset="50%" stop-color="#FF6600" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#FF2200" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <filter id="cyan-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="gold-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1000" height="1000" fill="url(#bg-grad)" />
+
+  
+  <g stroke="#D4AF37" stroke-opacity="0.25" fill="none" stroke-width="1.5">
+    <circle cx="500" cy="450" r="440" />
+    <circle cx="500" cy="450" r="420" />
+    <circle cx="500" cy="450" r="380" stroke-dasharray="4,4" />
+    <circle cx="500" cy="450" r="340" />
+    <circle cx="500" cy="450" r="280" />
+  </g>
+
+  
+  <g stroke="url(#cyan-grad)" fill="none" stroke-linecap="round" filter="url(#cyan-glow)">
+    <path d="M 440,290 A 240 240 0 0 0 240,480" stroke-width="4" />
+    <path d="M 560,290 A 240 240 0 0 1 760,480" stroke-width="4" />
+    <path d="M 420,260 A 280 280 0 0 0 190,480" stroke-width="3.5" />
+    <path d="M 580,260 A 280 280 0 0 1 810,480" stroke-width="3.5" />
+    <path d="M 400,230 A 320 320 0 0 0 140,480" stroke-width="3" />
+    <path d="M 600,230 A 320 320 0 0 1 860,480" stroke-width="3" />
+    <path d="M 380,200 A 360 360 0 0 0 90,480" stroke-width="2.5" />
+    <path d="M 620,200 A 360 360 0 0 1 910,480" stroke-width="2.5" />
+  </g>
+
+  
+  <g stroke="url(#gold-primary)" fill="none" stroke-width="2.5">
+    <ellipse cx="500" cy="340" rx="240" ry="45" transform="rotate(-12, 500, 340)" />
+    <ellipse cx="500" cy="340" rx="225" ry="32" transform="rotate(-10, 500, 340)" stroke-opacity="0.6" stroke-width="1.5" />
+  </g>
+  <circle cx="280" cy="300" r="6" fill="#FFE680" filter="url(#gold-glow)" />
+  <circle cx="720" cy="375" r="5" fill="#FFE680" filter="url(#gold-glow)" />
+
+  
+  <g>
+    <polygon points="180,680 820,680 810,705 190,705" fill="url(#gold-dark)" stroke="#FFE680" stroke-width="1.5" />
+    <polygon points="200,670 800,670 815,680 185,680" fill="url(#gold-primary)" stroke="#FFF5C2" stroke-width="1" />
+    <polygon points="215,660 785,660 795,670 205,670" fill="url(#gold-light)" stroke="#FFF5C2" stroke-width="1" />
+  </g>
+
+  
+  <g>
+    
+    <polygon points="500,160 170,660 830,660" fill="#4A2E05" stroke="url(#gold-primary)" stroke-width="4" />
+    
+    <polygon points="500,160 170,660 500,660" fill="url(#gold-dark)" stroke="#996515" stroke-width="1.5" opacity="0.85" />
+    
+    <polygon points="500,160 830,660 500,660" fill="url(#gold-light)" stroke="#FFF5C2" stroke-width="1.5" opacity="0.85" />
+  </g>
+
+  
+  <circle cx="500" cy="450" r="110" fill="url(#heart-glow)" filter="url(#gold-glow)" />
+  <path d="M 500 495 C 485 465, 410 435, 410 385 C 410 345, 445 325, 475 325 C 495 325, 500 345, 500 345 C 500 345, 505 325, 525 325 C 555 325, 590 345, 590 385 C 590 435, 515 465, 500 495 Z" fill="url(#heart-grad)" stroke="#FFE680" stroke-width="2.5" filter="url(#gold-glow)" />
+
+  
+  <g transform="translate(500, 410)" stroke="#FFF" stroke-width="1.5" opacity="0.9">
+    <line x1="0" y1="-25" x2="0" y2="25" />
+    <line x1="-25" y1="0" x2="25" y2="0" />
+    <line x1="-18" y1="-18" x2="18" y2="18" />
+    <line x1="-18" y1="18" x2="18" y2="-18" />
+  </g>
+  <circle cx="500" cy="410" r="4" fill="#FFFFFF" filter="url(#gold-glow)" />
+
+  
+  <g transform="translate(500, 160)" stroke="#FFF5C2" stroke-width="2">
+    <line x1="0" y1="-30" x2="0" y2="30" />
+    <line x1="-30" y1="0" x2="30" y2="0" />
+    <circle cx="0" cy="0" r="4" fill="#FFE680" filter="url(#gold-glow)" />
+  </g>
+
+  
+  <g>
+    
+    <polygon points="60,705 940,705 920,800 80,800" fill="#060A14" stroke="url(#gold-primary)" stroke-width="3" />
+    
+    <polygon points="75,715 925,715 910,790 90,790" fill="url(#gold-dark)" stroke="#FFE680" stroke-width="1.5" opacity="0.95" />
+    
+    <polygon points="60,705 80,705 80,800 60,800 35,752" fill="#5C3A08" stroke="#D4AF37" stroke-width="1.5" />
+    <polygon points="940,705 920,705 920,800 940,800 965,752" fill="#5C3A08" stroke="#D4AF37" stroke-width="1.5" />
+
+    
+    <text x="500" y="765" font-family="&#39;Cinzel&#39;, &#39;Trajan Pro&#39;, &#39;Georgia&#39;, &#39;Times New Roman&#39;, serif" font-weight="bold" font-size="52" letter-spacing="6" text-anchor="middle" fill="url(#gold-light)" stroke="#3D2503" stroke-width="1.5">
+      THE FORGOTTEN TRIBE
+    </text>
+
+    
+    <path d="M 100,752 L 140,752 M 115,745 L 140,752 L 115,759 M 860,752 L 900,752 M 885,745 L 860,752 L 885,759" stroke="#FFE680" stroke-width="2" fill="none" />
+  </g>
+
+  
+  <path d="M 440,815 Q 500,810 560,815 M 460,825 Q 500,815 540,825 M 500,815 L 500,845 M 485,835 L 500,845 L 515,835" stroke="url(#gold-primary)" stroke-width="2" fill="none" />
+  <circle cx="500" cy="845" r="3.5" fill="#FFE680" />
+</svg>

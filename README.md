@@ -1,97 +1,80 @@
-# Lyra and Archimedes
+# Lyra & Archimedes
 
-## Animated cursor assistants for Linux and Ubuntu
+## A friendly way to switch to Linux
 
-Lyra and Archimedes are an experimental pair of animated desktop companions: a magical tree sprite and a cyborg owl designed to live near the mouse cursor, react to computer activity, and support expressive voice and visual interaction.
+A local-first Linux desktop context and assistant layer by the **Forgotten Tribe**. Lyra brings the artistic energy. Archimedes handles the hard and boring work. Together, they help people explore Linux without feeling overwhelmed.
 
-The project is being shaped into a privacy-respecting, Linux-first assistant experience with an emphasis on playfulness, accessibility, animation, and user control.
+![Forgotten Tribe emblem](./assets/forgotten-tribe-emblem.svg)
 
-> **Status:** Early prototype. Interfaces and implementation details are changing quickly. Contributions, testing, design feedback, and technical review are welcome.
+![Lyra and Archimedes concept art](./assets/lyra-archimedes-concept.png)
 
-## Goals
+> **Brought to you by the Forgotten Tribe — all are welcome.**
 
-- Create lightweight animated assistants that can follow or respond to cursor activity.
-- Support Ubuntu and other Linux desktops before expanding elsewhere.
-- Keep user control, transparency, and local-first operation central to the design.
-- Make the project approachable for contributors in Python, Godot, GTK, accessibility, animation, audio, and packaging.
-- Build a welcoming open-source community around expressive desktop software.
+## What it does: v0.1 scope
 
-## Current areas of work
+- **Read-only context adapters:** Inspect cursor coordinates and report desktop-session capability. Active-window metadata is a planned adapter and is not yet enabled by default.
+- **Headless assistant core:** Lyra and Archimedes emit deterministic events for cursor movement, idle state, moods, and speech intents.
+- **Agent hooks:** Expose bounded context to local or headless assistants without granting unrestricted shell or GUI control.
+- **Dry-run workflows:** File cleanup, mail triage, and desktop actions are future opt-in adapters. They must begin in preview and confirmation mode.
+- **Linux-first runtime:** X11 cursor inspection is supported through `libX11`. Standard Wayland global cursor position is reported as unavailable rather than bypassed.
 
-- Animated character behavior and idle movement.
-- Cursor and desktop overlay experiments.
-- Voice and speech integrations.
-- Godot character scripts for Lyra and Archimedes.
-- A cleaner Linux/Ubuntu packaging and installation path.
-- Accessibility review and privacy documentation.
+## Safety boundaries
 
-## Linux cursor adapter
+- No silent destructive actions. Trashing files, sending messages, or modifying system configuration requires explicit allowlists and confirmation.
+- No unrestricted shell or GUI control through the assistant core.
+- No hidden system changes, biometric collection, or undisclosed telemetry.
+- No cloud lock-in. External model calls are strictly opt-in.
+- Character personality never overrides a user's permission decision.
+- The default core runs without artwork, a display server, external API keys, or audio services.
 
-The optional cursor adapter is read-only. On X11 it queries the pointer location through `libX11` and never moves the pointer, synthesizes input, changes windows, or writes desktop state. On standard Wayland sessions it reports that global pointer position is unavailable to arbitrary clients, which is an intentional protocol boundary.
+## Quickstart
 
-Inspect capability without opening a display connection:
+Clone the repository and run the read-only context inspection:
 
-```python
-from app.lyra_core.platform import cursor_capability
-
-print(cursor_capability())
+```bash
+git clone <your-repo-url>
+cd <your-repo-name>
+./scripts/inspect-context.sh --dry-run
 ```
 
-## Character concept
+The script reports the detected Linux session and, when supported, the current cursor coordinates. It never moves the cursor, changes windows, writes system state, or deletes files. The extra `--dry-run` argument is accepted for clarity and is ignored by this read-only inspection command.
 
-![Lyra and Archimedes concept art](assets/lyra-archimedes-concept.png)
-
-This concept establishes the visual direction: Lyra is the expressive magical tree sprite, while Archimedes is the precise cyborg owl systems companion.
-
-## Headless core
-
-The first stable foundation is a dependency-light Python core that runs without a display server, artwork, external API keys, or audio services. It models cursor activity, idle state, moods, and speech intents as testable events. See [docs/architecture.md](docs/architecture.md) for the adapter boundary.
-
-Run the tests and a small virtual-time demo from the repository root:
+Run the tests and offline demo from the repository root:
 
 ```bash
 python3 -m unittest discover -s tests -v
 PYTHONPATH=. python3 app/main.py --seconds 16
 ```
 
-On a local X11 desktop, the opt-in live mode polls the cursor without moving it:
+On an X11 desktop, opt-in live polling can be run for a limited duration:
 
 ```bash
 PYTHONPATH=. python3 app/main.py --live --adapter auto --duration 30
 ```
 
-On standard Wayland, live mode stops with a capability message because global cursor position is not exposed to arbitrary clients.
+## Repository layout
 
-## Getting involved
+- `app/lyra_core/` — headless behavior, events, runtime, and Linux adapters.
+- `scripts/inspect-context.sh` — read-only context inspection entry point.
+- `tests/` — standard-library tests for the core, cursor adapter, and runtime.
+- `GOVERNANCE.md` — project covenant, community rights, and Forge Council principles.
+- `CONTRIBUTING.md` — how to propose adapters, tests, and safety fixes.
+- `SECURITY.md` — private security and privacy reporting guidance.
+- `assets/` — Forgotten Tribe brand artwork and Lyra/Archimedes concept art.
+- `tts_service/` — optional speech service boundary; not required by the core.
 
-The most useful early contributions are:
+## Contributing
 
-- Ubuntu testing across different desktop environments.
-- Godot, Python, GTK, Wayland, and X11 engineering.
-- Character animation, sound design, and visual assets.
-- Accessibility and human-computer-interaction feedback.
-- Documentation, packaging, and reproducible installation instructions.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Read [GOVERNANCE.md](GOVERNANCE.md) for the project's founding covenant and community rules. For security-sensitive reports, use [SECURITY.md](SECURITY.md) instead of a public issue.
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. For security-sensitive reports, use [SECURITY.md](SECURITY.md) instead of a public issue.
+## Funding & support
 
-## Project principles
+This project is not a registered charity or qualified donee and cannot issue tax-deductible donation receipts. Any tips, sponsorships, or voluntary contributions go toward development and infrastructure as non-charitable support—not as tax-deductible charitable gifts—and do not imply ownership, equity, or guaranteed deliverables.
 
-- No hidden system changes.
-- No forced operating-system migration.
-- No collection of biometric data by default.
-- No secrets, personal data, or proprietary archives in the repository.
-- Features should be understandable, opt-in where appropriate, and removable by the user.
-
-## Funding and support
-
-A formal funding platform is not set up yet. For now, voluntary project support may be sent by Interac e-Transfer to **doestmichael@gmail.com**. Please include no sensitive information in the transfer memo. Contributions are support for an independent open-source project; they are not an investment, purchase, ownership share, or promise of services. When an official funding page is available, it will be published in this README and in `.github/FUNDING.yml`.
-
-## Contact
-
-For project collaboration and general questions: **doestmichael@gmail.com**
+For voluntary project support or collaboration questions: **doestmichael@gmail.com**
 
 Please do not send passwords, banking details, API keys, or other sensitive information by email.
 
 ## License
 
-This project is released under the [MIT License](LICENSE).
+The software is released under the [MIT License](LICENSE). Brand artwork, character names, logos, and third-party assets may have separate terms; see the asset files and notices before redistributing them.
